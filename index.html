@@ -132,7 +132,12 @@
     <section class="section" id="work">
       <p class="eyebrow">02 — Selected Work</p>
 
-      <div class="projects">
+      <div class="projects-carousel" role="region" aria-label="Selected projects" aria-roledescription="carousel">
+        <button class="carousel-arrow carousel-previous" type="button" aria-label="Previous project">
+          <span aria-hidden="true">‹</span>
+        </button>
+        <div class="projects-viewport">
+          <div class="projects">
 
         <article class="project">
           <img class="img-wrap" src="images/images (3).jpg" alt="Screenshot of Project One">
@@ -222,6 +227,11 @@
           </div>
         </article>
 
+          </div>
+        </div>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Next project">
+          <span aria-hidden="true">›</span>
+        </button>
       </div>
     </section>
 
@@ -454,6 +464,57 @@
       document.addEventListener('keydown', (event) => {
         if (event.key === 'Escape') closeNavigation();
       });
+    }
+
+    const projectsCarousel = document.querySelector('.projects-carousel');
+
+    if (projectsCarousel) {
+      const projectsViewport = projectsCarousel.querySelector('.projects-viewport');
+      const projectsTrack = projectsCarousel.querySelector('.projects');
+      const projectCards = Array.from(projectsTrack.querySelectorAll('.project'));
+      const previousProject = projectsCarousel.querySelector('.carousel-previous');
+      const nextProject = projectsCarousel.querySelector('.carousel-next');
+      let activeProjectIndex = 0;
+
+      const updateProjectsCarousel = () => {
+        const activeProject = projectCards[activeProjectIndex];
+        const activeProjectCenter = activeProject.offsetLeft + activeProject.offsetWidth / 2;
+        const trackOffset = projectsViewport.clientWidth / 2 - activeProjectCenter;
+
+        projectsTrack.style.transform = `translate3d(${trackOffset}px, 0, 0)`;
+
+        projectCards.forEach((card, index) => {
+          const isActive = index === activeProjectIndex;
+          const isPrevious = index === activeProjectIndex - 1;
+          const isNext = index === activeProjectIndex + 1;
+
+          card.classList.toggle('is-active', isActive);
+          card.classList.toggle('is-previous', isPrevious);
+          card.classList.toggle('is-next', isNext);
+          card.setAttribute('aria-hidden', String(!isActive && !isPrevious && !isNext));
+          card.inert = !isActive && !isPrevious && !isNext;
+        });
+
+        previousProject.disabled = activeProjectIndex === 0;
+        nextProject.disabled = activeProjectIndex === projectCards.length - 1;
+      };
+
+      previousProject.addEventListener('click', () => {
+        if (activeProjectIndex > 0) {
+          activeProjectIndex -= 1;
+          updateProjectsCarousel();
+        }
+      });
+
+      nextProject.addEventListener('click', () => {
+        if (activeProjectIndex < projectCards.length - 1) {
+          activeProjectIndex += 1;
+          updateProjectsCarousel();
+        }
+      });
+
+      window.addEventListener('resize', updateProjectsCarousel);
+      updateProjectsCarousel();
     }
 
     const contactForm = document.getElementById('contact-form');
