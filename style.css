@@ -787,15 +787,6 @@ main {
   .name { font-size: clamp(2rem, 9vw, 2.5rem); }
   .project { flex-basis: min(84vw, 340px); }
   .project > .img-wrap { aspect-ratio: 11 / 5; }
-  .carousel-arrow {
-    top: 20px;
-    width: 36px;
-    height: 36px;
-    font-size: 1.6rem;
-    transform: none;
-  }
-  .carousel-previous { left: 10px; }
-  .carousel-next { right: 10px; }
   .projects-viewport { padding: 12px 0 24px; }
   .project-body { gap: 6px; padding: 12px; }
   .project-body h3 { font-size: .95rem; line-height: 1.25; }
